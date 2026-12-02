@@ -1,0 +1,75 @@
+! ================================================================
+! Device : SERVER SWITCH (Catalyst 2960, Data Center / Server Room)  [new device]
+! Open   : click the device > CLI tab, press Enter, then paste
+!          everything below (Ctrl+V) into the CLI window.
+!          (lines starting with ! are comments; the line "1024"
+!          answers the RSA modulus prompt)
+! ================================================================
+enable
+configure terminal
+hostname SERVER-SW
+no ip domain-lookup
+enable secret Cisco@123
+service password-encryption
+banner motd # Authorized Users Only #
+! ---------- VLAN database
+vlan 20
+ name ADMIN
+vlan 99
+ name NATIVE
+ exit
+! ---------- Rapid PVST+
+spanning-tree mode rapid-pvst
+! ---------- Uplink trunk to DIST-SW2
+interface GigabitEthernet0/1
+ description Uplink trunk to DIST-SW2 Fa0/5
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 20,99
+ no shutdown
+ exit
+! ---------- Server ports (server VLAN 20)
+interface FastEthernet0/1
+ description LINUX SERVER 192.168.20.10
+interface FastEthernet0/2
+ description WEB SERVER 192.168.20.20
+interface FastEthernet0/3
+ description DATABASE SERVER 192.168.20.30
+interface FastEthernet0/4
+ description BACKUP SERVER 192.168.20.40
+interface range FastEthernet0/1 - 4
+ switchport mode access
+ switchport access vlan 20
+ spanning-tree portfast
+ no shutdown
+ exit
+! ---------- Disable unused ports
+interface range FastEthernet0/5 - 24
+ shutdown
+ exit
+interface GigabitEthernet0/2
+ shutdown
+ exit
+! ---------- Management address
+interface vlan 20
+ description Management
+ ip address 192.168.20.6 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.20.1
+! ---------- Secure management (SSH v2)
+ip domain-name enterprise.local
+username admin privilege 15 secret Cisco@123
+crypto key generate rsa
+1024
+ip ssh version 2
+line console 0
+ password Cisco@123
+ login
+ exit
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+end
+write memory

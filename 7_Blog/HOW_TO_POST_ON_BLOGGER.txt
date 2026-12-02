@@ -1,0 +1,101 @@
+HOW TO PUT THIS BLOG ON BLOGGER
+==============================================================================
+
+QUICK ROUTE (about 15 minutes)
+------------------------------------------------------------------------------
+  1. Open https://ridhima-industrial-training.blogspot.com and click 'Register ridhima-industrial-training'.
+     Blog name: Data Center Network Infrastructure
+     Display name: Ridhima Patnaik. Click Finish.
+  2. Theme: follow the THEME steps below (Contempo + header picture + CSS).
+  3. Settings > Manage blog > Import content > Import > choose blogger_import.xml
+     (from this folder). Leave 'Automatically publish all imported posts
+     and pages' OFF, then click Import. All 5 posts appear under Posts as
+     'Imported' drafts, with their titles, text and labels already set.
+  4. Open Post 1. Click each red 'INSERT IMAGE HERE' box, use Insert image >
+     Upload from computer, pick the file named in the box (images folder),
+     then delete the red box. Click Publish. Repeat for Posts 2 to 5.
+  5. Your blog is live at https://ridhima-industrial-training.blogspot.com
+
+If the import ever fails, use the manual steps at the end of this file
+(one Post_N .html file per post).
+
+BLOG SETTINGS (Blogger > Settings)
+  Title       : Data Center Network Infrastructure
+  Description : My six-month industrial training journey at Advantage Pro Private Limited: designing and configuring a small data center network with Cisco technologies.
+  Address     : ridhima-industrial-training.blogspot.com
+                (free when checked on 23 Nov 2026; the sample uses
+                nikitha-industrial-training.blogspot.com)
+  Display name: Ridhima Patnaik  (Blogger > Settings > Profile)
+
+THEME (Blogger > Theme) - Contempo, with your own colours
+  1. Pick 'Contempo' and click Apply.
+  2. Theme > Customize > Background > Background image > Upload:
+       theme\header_background.jpg   (the server-hall header)
+  3. Theme > Customize > Advanced > Add CSS: paste everything from
+       theme\blogger_custom.css     (navy headings, teal links and labels,
+                                    grey-blue page background)
+  4. Click Save (the floppy-disk icon at the bottom right).
+
+ABOUT ME (Blogger > Layout > Profile / About Me gadget, or your profile)
+  I am a final-year Diploma in Computer Engineering student at Dr. Dharmambal Government Polytechnic College for Women, Tharamani, Chennai. This blog records my six-month industrial training at Advantage Pro Private Limited, Nungambakkam, Chennai, where our team worked on the project Data Center Network Infrastructure.
+
+SIDEBAR GADGETS (Blogger > Layout > Add a Gadget)
+  Profile (About Me), Blog Archive, Labels
+
+POSTS - publish them in this order (1 first, 5 last) so the dates run in order.
+------------------------------------------------------------------------------
+POST 1  (372 words)
+  File   : Post_1_Internship_Launchpad.html
+  Title  : Internship Launchpad: My Journey into Data Center Network Infrastructure
+  Labels : Data Center Network Infrastructure, Industrial Training, Internship, Advantage Pro
+  Images : images/post1_project_workflow.png
+
+POST 2  (470 words)
+  File   : Post_2_Engineering_In_Action.html
+  Title  : Engineering in Action: Designing and Configuring a Small Data Center Network
+  Labels : Cisco, Data Center Network Infrastructure, VLAN, STP, EtherChannel, Linux Servers, Networking Project
+  Images : images/post2_data_center_design.png, images/post2_network_topology.png
+
+POST 3  (323 words)
+  File   : Post_3_The_Learning_Curve.html
+  Title  : The Learning Curve – My New Skillset
+  Labels : Internship, Networking, Technical Skills, High Availability, Linux Servers
+  Images : images/post3_configuration_verification.png, images/post3_server_room_connection.png
+
+POST 4  (376 words)
+  File   : Post_4_Facing_A_Challenge.html
+  Title  : Facing a Challenge – A Problem Solved
+  Labels : Internship, Networking, Problem Solving, Troubleshooting, VLAN
+  Images : images/post4_connectivity_troubleshooting.png, images/post4_access_port_fix.png
+
+POST 5  (311 words)
+  File   : Post_5_Looking_Ahead.html
+  Title  : Looking Ahead – My Final Reflections
+  Labels : Career Goals, Final Reflection, Industrial Training, Internship
+  Images : images/post5_overall_testing.png, images/post5_data_center_layout.png
+
+MANUAL STEPS FOR EACH POST (only if you do not use the import file)
+------------------------------------------------------------------------------
+  1. Blogger > New post. Type (or paste) the Title from the list above.
+  2. Click the pencil icon at the top left and choose 'HTML view'.
+  3. Open the post's .html file in Notepad, press Ctrl+A, Ctrl+C,
+     and paste it into the HTML view.
+  4. Switch back to 'Compose view'. You will see red dashed boxes that say
+     INSERT IMAGE HERE. Click inside a box, use the Insert image button >
+     Upload from computer, pick the named file from the images folder,
+     then delete the red box. The caption below it is already written.
+  5. In Post settings (right side) > Labels, paste the Labels line.
+  6. Preview, then Publish.
+
+BEFORE PUBLISHING, PLEASE CHECK
+------------------------------------------------------------------------------
+  * Like the sample blog, each post file starts with the post title as a big
+    heading, and the pictures go at the end of the post.
+  * Cisco Nexus and virtualization are described as concepts the team studied
+    and applied in the design (Packet Tracer has no Nexus switches or
+    hypervisor). Keep it that way unless you really configured them.
+  * Post 2 'Project Outcome' says the test results in your report met the
+    expected outcome. Keep it only if you have run those tests in Packet Tracer.
+  * Post 5 'Future Scope and Career Goals': edit it to match your own plans.
+
+ALL LABELS (17): Advantage Pro, Career Goals, Cisco, Data Center Network Infrastructure, EtherChannel, Final Reflection, High Availability, Industrial Training, Internship, Linux Servers, Networking, Networking Project, Problem Solving, STP, Technical Skills, Troubleshooting, VLAN

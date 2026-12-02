@@ -1,0 +1,21 @@
+! ================================================================
+! Device : FIREWALL (ASA 5505)
+! Open   : click the device > CLI tab, press Enter, then paste
+!          everything below (Ctrl+V) into the CLI window.
+!          (lines starting with ! are comments; the line "1024"
+!          answers the RSA modulus prompt)
+! ================================================================
+enable
+
+configure terminal
+hostname FW
+! ---------- Return routes to the internal networks via R1
+route inside 192.168.10.0 255.255.255.0 192.168.1.2
+route inside 192.168.20.0 255.255.255.0 192.168.1.2
+route inside 192.168.30.0 255.255.255.0 192.168.1.2
+route inside 192.168.40.0 255.255.255.0 192.168.1.2
+route inside 192.168.50.0 255.255.255.0 192.168.1.2
+route inside 192.168.60.0 255.255.255.0 192.168.1.2
+route inside 10.0.0.0 255.255.255.248 192.168.1.2
+end
+write memory

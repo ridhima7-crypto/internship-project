@@ -1,0 +1,64 @@
+! ================================================================
+! Device : SALES DEPT SWITCH (Catalyst 2960)
+! Open   : click the device > CLI tab, press Enter, then paste
+!          everything below (Ctrl+V) into the CLI window.
+!          (lines starting with ! are comments; the line "1024"
+!          answers the RSA modulus prompt)
+! ================================================================
+enable
+configure terminal
+hostname SALES-SW
+no ip domain-lookup
+enable secret Cisco@123
+service password-encryption
+banner motd # Authorized Users Only #
+! ---------- VLAN database
+vlan 40
+ name SALES
+vlan 99
+ name NATIVE
+ exit
+! ---------- Rapid PVST+
+spanning-tree mode rapid-pvst
+! ---------- Uplink trunk
+interface FastEthernet0/1
+ description Uplink trunk to DIST-SW2 Fa0/2
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 40,99
+ no shutdown
+ exit
+! ---------- SALES access ports (VLAN 40)
+interface range FastEthernet0/2 - 24
+ description SALES user ports
+ switchport mode access
+ switchport access vlan 40
+ spanning-tree portfast
+ no shutdown
+ exit
+interface range GigabitEthernet0/1 - 2
+ shutdown
+ exit
+! ---------- Management address
+interface vlan 40
+ description Management
+ ip address 192.168.40.5 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.40.1
+! ---------- Secure management (SSH v2)
+ip domain-name enterprise.local
+username admin privilege 15 secret Cisco@123
+crypto key generate rsa
+1024
+ip ssh version 2
+line console 0
+ password Cisco@123
+ login
+ exit
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+end
+write memory

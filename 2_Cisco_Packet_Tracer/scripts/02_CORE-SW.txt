@@ -1,0 +1,82 @@
+! ================================================================
+! Device : CORE SWITCH (Catalyst 3560)
+! Open   : click the device > CLI tab, press Enter, then paste
+!          everything below (Ctrl+V) into the CLI window.
+!          (lines starting with ! are comments; the line "1024"
+!          answers the RSA modulus prompt)
+! ================================================================
+enable
+configure terminal
+hostname CORE-SW
+no ip domain-lookup
+enable secret Cisco@123
+service password-encryption
+banner motd # Authorized Users Only #
+! ---------- VLAN database
+vlan 10
+ name HR
+vlan 20
+ name ADMIN
+vlan 30
+ name FINANCE
+vlan 40
+ name SALES
+vlan 50
+ name IT
+vlan 60
+ name GUEST
+vlan 99
+ name NATIVE
+vlan 100
+ name TRANSIT
+ exit
+! ---------- Rapid PVST+ (secondary root)
+spanning-tree mode rapid-pvst
+spanning-tree vlan 1,10,20,30,40,50,60,99,100 priority 8192
+! ---------- Trunks to the distribution layer
+interface range FastEthernet0/1 - 2
+ description Trunks to DIST-SW1 / DIST-SW2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ switchport trunk native vlan 99
+ switchport trunk allowed vlan 10,20,30,40,50,60,99,100
+ no shutdown
+ exit
+! ---------- Transit port to R1
+interface FastEthernet0/3
+ description Transit to R1 Gi0/1 (VLAN 100)
+ switchport mode access
+ switchport access vlan 100
+ spanning-tree portfast
+ no shutdown
+ exit
+! ---------- Disable unused ports
+interface range FastEthernet0/4 - 24
+ shutdown
+ exit
+interface range GigabitEthernet0/1 - 2
+ shutdown
+ exit
+! ---------- Management address (VLAN 50)
+interface vlan 50
+ description Management
+ ip address 192.168.50.4 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.50.1
+! ---------- Secure management (SSH v2)
+ip domain-name enterprise.local
+username admin privilege 15 secret Cisco@123
+crypto key generate rsa
+1024
+ip ssh version 2
+line console 0
+ password Cisco@123
+ login
+ exit
+line vty 0 15
+ login local
+ transport input ssh
+ exit
+end
+write memory

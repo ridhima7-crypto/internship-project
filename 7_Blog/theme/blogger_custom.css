@@ -1,0 +1,11 @@
+/* Data Center Network Infrastructure - custom colours for the Blogger Contempo theme.
+   Paste into Blogger > Theme > Customize > Advanced > Add CSS, then Save. */
+body{background-color:#e8eef2 !important;}
+.bg-photo-overlay{background:rgba(3,16,28,.25) !important;}
+.post-outer-container{border-top:3px solid #00838f;}
+.post-title, .post-title a{color:#0f2a44 !important;}
+.post-body{color:#44546a !important;}
+.post-body h1, .post-body h2, .post-body h3{color:#0f2a44 !important;}
+.byline, .byline a, .post-timestamp a{color:#61748a !important;}
+.post-body a, .jump-link, .jump-link a, .comment-link, .comment-link a{color:#00838f !important;}
+.post-labels a, .post-labels .label-name{background:#e0f2f1 !important;color:#00695c !important;border-color:#e0f2f1 !important;}

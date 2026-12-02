@@ -1,0 +1,46 @@
+! ================================================================
+! QUICK FIX - makes ping work in "DATA CENTER PROJECT (server IPs).pkt"
+! (use this if you have NOT pasted the full scripts 01-12 yet)
+! For each device: click it > CLI tab, press Enter, paste the block.
+! ================================================================
+
+! ---------- 1) HR DEPT SWITCH : HR PC 3 is on Fa0/5, which was in VLAN 1
+enable
+configure terminal
+interface FastEthernet0/5
+ switchport mode access
+ switchport access vlan 10
+ exit
+end
+write memory
+
+! ---------- 2) DISTRIBUTION SWITCH 2 : the 4 servers (Fa0/5-8) were in VLAN 1
+!            (skip this block if you already built the SERVER SWITCH room)
+enable
+configure terminal
+interface range FastEthernet0/5 - 8
+ switchport mode access
+ switchport access vlan 20
+ exit
+end
+write memory
+
+! ---------- 3) Make the two auto-negotiated trunks fixed trunks
+! DISTRIBUTION SWITCH 1 (Finance uplink):
+enable
+configure terminal
+interface FastEthernet0/4
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ exit
+end
+write memory
+! DISTRIBUTION SWITCH 2 (Sales uplink):
+enable
+configure terminal
+interface FastEthernet0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+ exit
+end
+write memory

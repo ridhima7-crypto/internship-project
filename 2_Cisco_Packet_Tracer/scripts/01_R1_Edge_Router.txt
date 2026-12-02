@@ -1,0 +1,51 @@
+! ================================================================
+! Device : ROUTER (Cisco 2911)
+! Open   : click the device > CLI tab, press Enter, then paste
+!          everything below (Ctrl+V) into the CLI window.
+!          (lines starting with ! are comments; the line "1024"
+!          answers the RSA modulus prompt)
+! ================================================================
+enable
+configure terminal
+hostname R1
+no ip domain-lookup
+enable secret Cisco@123
+service password-encryption
+banner motd # Authorized Users Only #
+! ---------- Remove old router-on-a-stick sub-interfaces (gateways move to HSRP)
+no interface GigabitEthernet0/1.10
+no interface GigabitEthernet0/1.20
+no interface GigabitEthernet0/1.30
+no interface GigabitEthernet0/1.40
+no interface GigabitEthernet0/1.50
+no interface GigabitEthernet0/1.60
+! ---------- Interfaces
+interface GigabitEthernet0/1
+ description Transit to CORE-SW Fa0/3 (VLAN 100)
+ ip address 10.0.0.1 255.255.255.248
+ no shutdown
+ exit
+interface GigabitEthernet0/0
+ description Link to FIREWALL inside Ethernet0/1
+ ip address 192.168.1.2 255.255.255.0
+ no shutdown
+ exit
+! ---------- Routing
+ip route 192.168.0.0 255.255.0.0 10.0.0.4
+ip route 0.0.0.0 0.0.0.0 192.168.1.1
+! ---------- Secure management (SSH v2)
+ip domain-name enterprise.local
+username admin privilege 15 secret Cisco@123
+crypto key generate rsa
+1024
+ip ssh version 2
+line console 0
+ password Cisco@123
+ login
+ exit
+line vty 0 4
+ login local
+ transport input ssh
+ exit
+end
+write memory

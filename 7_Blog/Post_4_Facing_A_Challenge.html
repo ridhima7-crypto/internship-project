@@ -1,0 +1,32 @@
+<h1>Facing a Challenge – A Problem Solved</h1>
+<p>Every technical project brings challenges, and our Data Center Network Infrastructure project was no exception. One of my most useful learning experiences was finding out why one PC could not communicate with the rest of the network.</p>
+
+<h2>The Challenge</h2>
+<p>During our connectivity tests, HR PC 1 and HR PC 2 could reach their gateway, but HR PC 3 could not reach any device, even though it was connected to the same HR switch and its settings looked correct.</p>
+<p>Since every user must be able to reach the servers in the data center, we had to find the cause.</p>
+
+<h2>Identifying the Problem</h2>
+<p>Instead of changing several settings randomly, our team followed a systematic troubleshooting approach. We checked the following:</p>
+<ul>
+<li>Whether HR PC 3 had the correct IP address and subnet mask (192.168.10.12/24).</li>
+<li>Whether its default gateway was set to 192.168.10.1.</li>
+<li>Whether the cable and the switch port were up.</li>
+<li>Whether the switch port was in the correct VLAN, using the show vlan brief command.</li>
+<li>Whether the trunk from the HR switch to the distribution switch was carrying VLAN 10.</li>
+</ul>
+<p>The show vlan brief output showed that port Fa0/5, where HR PC 3 was connected, had been left in the default VLAN 1 instead of the HR VLAN 10.</p>
+
+<h2>Solving the Issue</h2>
+<p>We configured all the HR user ports (Fa0/2 to Fa0/24) as access ports in VLAN 10 with PortFast, so that no port could be left in the wrong VLAN again.</p>
+<p>After the change, HR PC 3 received replies from its gateway and could reach the servers in the Data Center.</p>
+<p>During the project, we used the same approach to fix other issues, such as servers without IP addresses, a duplicate IP address between the Linux server and ADMIN PC 1, and an EtherChannel that would not form until both member ports had identical settings.</p>
+
+<h2>What I Learned from the Challenge</h2>
+<p>This challenge taught me that one small configuration mistake can cut a user off from the entire network. I learned to troubleshoot layer by layer and to read the output of show commands carefully.</p>
+<p>I also understood the importance of teamwork and clear communication when solving technical problems.</p>
+<p>Overall, this experience helped me move beyond theory and understand how real network problems are identified and solved.</p>
+
+<div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;">INSERT IMAGE HERE: post4_connectivity_troubleshooting.png<br />(insert the image from the images folder, then delete this red box)</div>
+<p style="text-align:center;"><i>Fig. 4.1. The connectivity troubleshooting steps we followed.</i></p>
+<div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;">INSERT IMAGE HERE: post4_access_port_fix.png<br />(insert the image from the images folder, then delete this red box)</div>
+<p style="text-align:center;"><i>Fig. 4.2. The fix: all HR user ports placed in VLAN 10, including Fa0/5 for HR PC 3.</i></p>

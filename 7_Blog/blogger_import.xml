@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:openSearch="http://a9.com/-/spec/opensearchrss/1.0/" xmlns:blogger="http://schemas.google.com/blogger/2008" xmlns:georss="http://www.georss.org/georss" xmlns:gd="http://schemas.google.com/g/2005" xmlns:thr="http://purl.org/syndication/thread/1.0">
+  <id>tag:blogger.com,1999:blog-0</id>
+  <title>Data Center Network Infrastructure</title>
+  <subtitle>My six-month industrial training journey at Advantage Pro Private Limited: designing and configuring a small data center network with Cisco technologies.</subtitle>
+  <updated>2026-11-23T12:40:00.000+05:30</updated>
+  <entry>
+    <id>tag:blogger.com,1999:blog-0.post-1001</id>
+    <published>2026-11-23T12:15:00.000+05:30</published>
+    <updated>2026-11-23T12:15:00.000+05:30</updated>
+    <category scheme="http://schemas.google.com/g/2005#kind" term="http://schemas.google.com/blogger/2008/kind#post"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Data Center Network Infrastructure"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Industrial Training"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Internship"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Advantage Pro"/>
+    <title type="text">Internship Launchpad: My Journey into Data Center Network Infrastructure</title>
+    <content type="html">&lt;h1&gt;Internship Launchpad: My Journey into Data Center Network Infrastructure&lt;/h1&gt;
+&lt;h2&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;Industrial training is the stage of a diploma course where what we learn in class is tested in a real working environment. As part of my Diploma in Computer Engineering at Dr. Dharmambal Government Polytechnic College for Women, Tharamani, Chennai, I underwent industrial training at Advantage Pro Private Limited, Nungambakkam, Chennai.&lt;/p&gt;
+&lt;p&gt;My six-month industrial training focused on Data Center Network Infrastructure, where I learned how the network inside a data center is designed, configured, made redundant and tested.&lt;/p&gt;
+
+&lt;h2&gt;About My Internship&lt;/h2&gt;
+&lt;p&gt;During this training, I worked as a student trainee in computer networking, guided by our industry supervisor, Babu M.N., and our faculty mentor, Sanjay S. The main focus was to gain practical exposure to the switches, routers, firewalls and servers that make up a data center network.&lt;/p&gt;
+&lt;p&gt;Our major project, Data Center Network Infrastructure, had one clear objective: to design and configure a small data center network. Our team of eight students built a network with a Data Center / Server Room and six departmental networks: HR, Admin, Finance, Sales, IT and Guest.&lt;/p&gt;
+
+&lt;h2&gt;My Internship Objectives&lt;/h2&gt;
+&lt;p&gt;The primary objectives of my training were:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;To understand data center design and the Cisco three-tier network architecture.&lt;/li&gt;
+&lt;li&gt;To learn the Cisco Nexus concepts used in modern data center switching.&lt;/li&gt;
+&lt;li&gt;To configure VLAN, STP and EtherChannel on Cisco switches.&lt;/li&gt;
+&lt;li&gt;To connect Linux and other servers to the network and to understand virtualization.&lt;/li&gt;
+&lt;li&gt;To build a highly available network with redundant links and gateways.&lt;/li&gt;
+&lt;li&gt;To prepare the data center layout, configuration files and technical documentation.&lt;/li&gt;
+&lt;/ul&gt;
+
+&lt;h2&gt;My Expectations and First Impressions&lt;/h2&gt;
+&lt;p&gt;Before this training, I had studied networking through textbooks and lab sessions, mostly small networks with a few PCs, one switch and one router. I wanted to see how a data center keeps its servers available to every user, all the time.&lt;/p&gt;
+&lt;p&gt;I was especially curious about what happens when a cable or a switch fails, and how a well-designed network keeps running in spite of it.&lt;/p&gt;
+&lt;p&gt;This internship gave me the chance to explore these questions through hands-on configuration, technical discussions and teamwork. Through this blog, I will share our project, the skills I developed, a challenge we solved and my final reflections.&lt;/p&gt;
+&lt;p&gt;This is the beginning of my journey into data center networking!&lt;/p&gt;
+
+&lt;div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;"&gt;INSERT IMAGE HERE: post1_project_workflow.png&lt;br /&gt;(insert the image from the images folder, then delete this red box)&lt;/div&gt;
+&lt;p style="text-align:center;"&gt;&lt;i&gt;Fig. 1.1. The roadmap of our project, from requirements to design, configuration, testing and documentation.&lt;/i&gt;&lt;/p&gt;
+</content>
+    <author><name>Ridhima Patnaik</name></author>
+    <link rel="alternate" type="text/html" href="#post-internship-launchpad"/>
+  </entry>
+  <entry>
+    <id>tag:blogger.com,1999:blog-0.post-1002</id>
+    <published>2026-11-23T12:20:00.000+05:30</published>
+    <updated>2026-11-23T12:20:00.000+05:30</updated>
+    <category scheme="http://schemas.google.com/g/2005#kind" term="http://schemas.google.com/blogger/2008/kind#post"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Cisco"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Data Center Network Infrastructure"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="VLAN"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="STP"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="EtherChannel"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Linux Servers"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Networking Project"/>
+    <title type="text">Engineering in Action: Designing and Configuring a Small Data Center Network</title>
+    <content type="html">&lt;h1&gt;Engineering in Action: Designing and Configuring a Small Data Center Network&lt;/h1&gt;
+&lt;h2&gt;Introduction&lt;/h2&gt;
+&lt;p&gt;The most important part of my industrial training at Advantage Pro Private Limited was our project, Data Center Network Infrastructure. The objective was to design and configure a small data center network that keeps its servers reachable even when a link or a switch fails.&lt;/p&gt;
+&lt;p&gt;Our team built a three-tier network in Cisco Packet Tracer: a Cisco ASA 5505 firewall and an ISR 2911 router at the edge, a Catalyst 3560 core switch, two Catalyst 3560 distribution switches, six departmental access switches and a server switch in the Data Center / Server Room.&lt;/p&gt;
+
+&lt;h2&gt;Project 1: Data Center Design and VLAN Configuration&lt;/h2&gt;
+&lt;p&gt;The first major activity was planning the data center layout and dividing the network into segments.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;VLANs: Created VLANs 10 to 60 for HR, Admin, Finance, Sales, IT and Guest, placed the servers in VLAN 20 and used VLAN 99 as a dedicated native VLAN.&lt;/li&gt;
+&lt;li&gt;IP Addressing: Gave every VLAN its own 192.168.x.0/24 network, with the .1 address as the default gateway.&lt;/li&gt;
+&lt;li&gt;Trunking: Configured IEEE 802.1Q trunks between all switches, carrying only the VLANs each link needs.&lt;/li&gt;
+&lt;li&gt;Cisco Nexus Concepts: Applied Nexus data center principles, such as a redundant pair of switches joined by a port-channel, using Catalyst switches because Packet Tracer does not include Nexus devices.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This gave the data center a clear, organised and secure structure.&lt;/p&gt;
+
+&lt;h2&gt;Project 2: STP, EtherChannel and High Availability&lt;/h2&gt;
+&lt;p&gt;The next stage focused on redundancy. We enabled Rapid PVST+ (STP) on every switch and made DIST-SW1 the root bridge, so the backup link stays blocked until it is needed and no loops can form. We bundled two links between the distribution switches into an LACP EtherChannel for extra bandwidth and link backup.&lt;/p&gt;
+&lt;p&gt;For high availability, we moved routing between VLANs to both distribution switches and configured HSRP, so every VLAN keeps its gateway when one switch fails. We also secured remote management of every device with SSH.&lt;/p&gt;
+
+&lt;h2&gt;Project 3: Server Connectivity with Linux Servers and Virtualization&lt;/h2&gt;
+&lt;p&gt;The final major activity was the Data Center / Server Room. We added a dedicated server switch, SERVER-SW, connected to DIST-SW2 by a trunk, and connected the Linux, Web, Database and Backup servers in VLAN 20 at 192.168.20.10, .20, .30 and .40.&lt;/p&gt;
+&lt;p&gt;We also studied server virtualization, where several virtual servers run on one physical host, and planned how our server switch would connect such hosts using trunks and EtherChannel.&lt;/p&gt;
+
+&lt;h2&gt;Project Outcome&lt;/h2&gt;
+&lt;p&gt;After configuration, the network was tested for connectivity, VLANs, routing between departments and servers, STP and EtherChannel failover, gateway failover and SSH access. The results recorded in our project report met the expected outcome for every test.&lt;/p&gt;
+&lt;p&gt;Our deliverables were the data center layout, the configuration file of every device and the technical documentation.&lt;/p&gt;
+&lt;p&gt;Through this project, I understood how VLAN, STP, EtherChannel and servers work together to build a reliable data center network.&lt;/p&gt;
+
+&lt;div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;"&gt;INSERT IMAGE HERE: post2_data_center_design.png&lt;br /&gt;(insert the image from the images folder, then delete this red box)&lt;/div&gt;
+&lt;p style="text-align:center;"&gt;&lt;i&gt;Fig. 2.1. Our team's data center network design, prepared from the project brief.&lt;/i&gt;&lt;/p&gt;
+&lt;div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;"&gt;INSERT IMAGE HERE: post2_network_topology.png&lt;br /&gt;(insert the image from the images folder, then delete this red box)&lt;/div&gt;
+&lt;p style="text-align:center;"&gt;&lt;i&gt;Fig. 2.2. The logical topology of our data center network with hostnames, interfaces and addresses.&lt;/i&gt;&lt;/p&gt;
+</content>
+    <author><name>Ridhima Patnaik</name></author>
+    <link rel="alternate" type="text/html" href="#post-engineering-in-action"/>
+  </entry>
+  <entry>
+    <id>tag:blogger.com,1999:blog-0.post-1003</id>
+    <published>2026-11-23T12:25:00.000+05:30</published>
+    <updated>2026-11-23T12:25:00.000+05:30</updated>
+    <category scheme="http://schemas.google.com/g/2005#kind" term="http://schemas.google.com/blogger/2008/kind#post"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Internship"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Networking"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Technical Skills"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="High Availability"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Linux Servers"/>
+    <title type="text">The Learning Curve – My New Skillset</title>
+    <content type="html">&lt;h1&gt;The Learning Curve – My New Skillset&lt;/h1&gt;
+&lt;p&gt;My industrial training at Advantage Pro Private Limited helped me build practical skills that go well beyond the classroom. Working on the Data Center Network Infrastructure project showed me how a data center network is designed, configured, made redundant and tested.&lt;/p&gt;
+
+&lt;h2&gt;Technical Skills Developed&lt;/h2&gt;
+&lt;p&gt;During the training, I gained hands-on experience with several networking concepts and tools.&lt;/p&gt;
+&lt;p&gt;1. Data Center Design: I learned the Cisco three-tier architecture, IP addressing and VLAN planning, and how to lay out a server room so that the servers stay reachable from every department.&lt;/p&gt;
+&lt;p&gt;2. Cisco Switching: Using Cisco Packet Tracer and Cisco IOS commands, I configured VLANs, access ports, 802.1Q trunks and routing between VLANs on Catalyst switches.&lt;/p&gt;
+&lt;p&gt;3. High Availability and Redundancy: I learned how STP prevents loops, how EtherChannel bundles links into one, and how HSRP keeps the default gateway available when a switch fails.&lt;/p&gt;
+&lt;p&gt;4. Servers and Virtualization: I learned how Linux, web, database and backup servers connect to a server switch, and how virtualization lets many virtual servers share one physical host.&lt;/p&gt;
+&lt;p&gt;5. Cisco Nexus Concepts and Security: I explored the ideas behind Cisco Nexus data center switches, such as NX-OS and virtual PortChannel (vPC), and secured our devices with encrypted passwords and SSH.&lt;/p&gt;
+
+&lt;h2&gt;Professional Skills&lt;/h2&gt;
+&lt;p&gt;Apart from technical knowledge, the training improved my teamwork, communication, documentation and time-management skills. Working in a team of eight taught me to share tasks, discuss configurations and check each other's work.&lt;/p&gt;
+&lt;p&gt;I also learned to troubleshoot patiently. Instead of changing settings at random, I started checking the cable, the VLAN, the IP address and the gateway one step at a time, using show commands.&lt;/p&gt;
+
+&lt;h2&gt;What I Learned&lt;/h2&gt;
+&lt;p&gt;This experience connected the networking theory I studied with the way real data center networks are built. It increased my confidence in configuring Cisco devices and planning networks.&lt;/p&gt;
+&lt;p&gt;Overall, the training strengthened my technical foundation and encouraged me to keep learning about data centers, network redundancy and server infrastructure.&lt;/p&gt;
+
+&lt;div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;"&gt;INSERT IMAGE HERE: post3_configuration_verification.png&lt;br /&gt;(insert the image from the images folder, then delete this red box)&lt;/div&gt;
+&lt;p style="text-align:center;"&gt;&lt;i&gt;Fig. 3.1. The verification checks we used to confirm every feature of our configuration.&lt;/i&gt;&lt;/p&gt;
+&lt;div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;"&gt;INSERT IMAGE HERE: post3_server_room_connection.png&lt;br /&gt;(insert the image from the images folder, then delete this red box)&lt;/div&gt;
+&lt;p style="text-align:center;"&gt;&lt;i&gt;Fig. 3.2. Connecting the four servers to the server switch in the Data Center / Server Room.&lt;/i&gt;&lt;/p&gt;
+</content>
+    <author><name>Ridhima Patnaik</name></author>
+    <link rel="alternate" type="text/html" href="#post-the-learning-curve"/>
+  </entry>
+  <entry>
+    <id>tag:blogger.com,1999:blog-0.post-1004</id>
+    <published>2026-11-23T12:30:00.000+05:30</published>
+    <updated>2026-11-23T12:30:00.000+05:30</updated>
+    <category scheme="http://schemas.google.com/g/2005#kind" term="http://schemas.google.com/blogger/2008/kind#post"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Internship"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Networking"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Problem Solving"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Troubleshooting"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="VLAN"/>
+    <title type="text">Facing a Challenge – A Problem Solved</title>
+    <content type="html">&lt;h1&gt;Facing a Challenge – A Problem Solved&lt;/h1&gt;
+&lt;p&gt;Every technical project brings challenges, and our Data Center Network Infrastructure project was no exception. One of my most useful learning experiences was finding out why one PC could not communicate with the rest of the network.&lt;/p&gt;
+
+&lt;h2&gt;The Challenge&lt;/h2&gt;
+&lt;p&gt;During our connectivity tests, HR PC 1 and HR PC 2 could reach their gateway, but HR PC 3 could not reach any device, even though it was connected to the same HR switch and its settings looked correct.&lt;/p&gt;
+&lt;p&gt;Since every user must be able to reach the servers in the data center, we had to find the cause.&lt;/p&gt;
+
+&lt;h2&gt;Identifying the Problem&lt;/h2&gt;
+&lt;p&gt;Instead of changing several settings randomly, our team followed a systematic troubleshooting approach. We checked the following:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Whether HR PC 3 had the correct IP address and subnet mask (192.168.10.12/24).&lt;/li&gt;
+&lt;li&gt;Whether its default gateway was set to 192.168.10.1.&lt;/li&gt;
+&lt;li&gt;Whether the cable and the switch port were up.&lt;/li&gt;
+&lt;li&gt;Whether the switch port was in the correct VLAN, using the show vlan brief command.&lt;/li&gt;
+&lt;li&gt;Whether the trunk from the HR switch to the distribution switch was carrying VLAN 10.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;The show vlan brief output showed that port Fa0/5, where HR PC 3 was connected, had been left in the default VLAN 1 instead of the HR VLAN 10.&lt;/p&gt;
+
+&lt;h2&gt;Solving the Issue&lt;/h2&gt;
+&lt;p&gt;We configured all the HR user ports (Fa0/2 to Fa0/24) as access ports in VLAN 10 with PortFast, so that no port could be left in the wrong VLAN again.&lt;/p&gt;
+&lt;p&gt;After the change, HR PC 3 received replies from its gateway and could reach the servers in the Data Center.&lt;/p&gt;
+&lt;p&gt;During the project, we used the same approach to fix other issues, such as servers without IP addresses, a duplicate IP address between the Linux server and ADMIN PC 1, and an EtherChannel that would not form until both member ports had identical settings.&lt;/p&gt;
+
+&lt;h2&gt;What I Learned from the Challenge&lt;/h2&gt;
+&lt;p&gt;This challenge taught me that one small configuration mistake can cut a user off from the entire network. I learned to troubleshoot layer by layer and to read the output of show commands carefully.&lt;/p&gt;
+&lt;p&gt;I also understood the importance of teamwork and clear communication when solving technical problems.&lt;/p&gt;
+&lt;p&gt;Overall, this experience helped me move beyond theory and understand how real network problems are identified and solved.&lt;/p&gt;
+
+&lt;div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;"&gt;INSERT IMAGE HERE: post4_connectivity_troubleshooting.png&lt;br /&gt;(insert the image from the images folder, then delete this red box)&lt;/div&gt;
+&lt;p style="text-align:center;"&gt;&lt;i&gt;Fig. 4.1. The connectivity troubleshooting steps we followed.&lt;/i&gt;&lt;/p&gt;
+&lt;div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;"&gt;INSERT IMAGE HERE: post4_access_port_fix.png&lt;br /&gt;(insert the image from the images folder, then delete this red box)&lt;/div&gt;
+&lt;p style="text-align:center;"&gt;&lt;i&gt;Fig. 4.2. The fix: all HR user ports placed in VLAN 10, including Fa0/5 for HR PC 3.&lt;/i&gt;&lt;/p&gt;
+</content>
+    <author><name>Ridhima Patnaik</name></author>
+    <link rel="alternate" type="text/html" href="#post-facing-a-challenge"/>
+  </entry>
+  <entry>
+    <id>tag:blogger.com,1999:blog-0.post-1005</id>
+    <published>2026-11-23T12:35:00.000+05:30</published>
+    <updated>2026-11-23T12:35:00.000+05:30</updated>
+    <category scheme="http://schemas.google.com/g/2005#kind" term="http://schemas.google.com/blogger/2008/kind#post"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Career Goals"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Final Reflection"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Industrial Training"/>
+    <category scheme="http://www.blogger.com/atom/ns#" term="Internship"/>
+    <title type="text">Looking Ahead – My Final Reflections</title>
+    <content type="html">&lt;h1&gt;Looking Ahead – My Final Reflections&lt;/h1&gt;
+&lt;p&gt;Completing my six-month industrial training at Advantage Pro Private Limited is an important milestone in my Diploma in Computer Engineering. It gave me the chance to see how data center networks are planned, built and kept running.&lt;/p&gt;
+
+&lt;h2&gt;My Overall Experience&lt;/h2&gt;
+&lt;p&gt;Throughout the training, I worked on data center design, VLAN segmentation, STP, EtherChannel, high availability and server connectivity. Our Data Center Network Infrastructure project showed me how switches, routers, firewalls and servers work together as one system.&lt;/p&gt;
+&lt;p&gt;I worked with Cisco Packet Tracer and Cisco IOS, explored Cisco Nexus concepts, and learned how Linux servers and virtualization fit into a data center.&lt;/p&gt;
+
+&lt;h2&gt;My Key Takeaways&lt;/h2&gt;
+&lt;p&gt;Some of the most valuable lessons I gained from this experience were:&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Understanding how a data center network is designed using the three-tier model.&lt;/li&gt;
+&lt;li&gt;Configuring VLAN, trunks, STP and EtherChannel on Cisco switches.&lt;/li&gt;
+&lt;li&gt;Building high availability with redundant links and gateways.&lt;/li&gt;
+&lt;li&gt;Connecting and addressing servers in a dedicated server room.&lt;/li&gt;
+&lt;li&gt;Preparing a data center layout, configuration files and technical documentation.&lt;/li&gt;
+&lt;li&gt;Improving teamwork, communication and systematic troubleshooting.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;This experience also taught me that technology is best learned through practice, patience and curiosity.&lt;/p&gt;
+
+&lt;h2&gt;Future Scope and Career Goals&lt;/h2&gt;
+&lt;p&gt;The training encouraged me to explore career opportunities in network engineering, data center infrastructure and network security.&lt;/p&gt;
+&lt;p&gt;I would like to continue learning advanced topics such as Cisco Nexus and NX-OS, server virtualization, cloud networking and network automation.&lt;/p&gt;
+
+&lt;h2&gt;Conclusion&lt;/h2&gt;
+&lt;p&gt;My industrial training was more than an academic requirement. It gave me practical exposure, technical confidence and an understanding of how a professional team works.&lt;/p&gt;
+&lt;p&gt;I sincerely thank Advantage Pro Private Limited, our industry supervisor Babu M.N., our faculty mentor Sanjay S., my institution and my teammates for their guidance and support throughout this journey.&lt;/p&gt;
+&lt;p&gt;This experience has given me a strong foundation for my future studies and career, and I look forward to continuing my journey in data center networking.&lt;/p&gt;
+
+&lt;div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;"&gt;INSERT IMAGE HERE: post5_overall_testing.png&lt;br /&gt;(insert the image from the images folder, then delete this red box)&lt;/div&gt;
+&lt;p style="text-align:center;"&gt;&lt;i&gt;Fig. 5.1. How our test results confirmed high availability, fault tolerance and secure management.&lt;/i&gt;&lt;/p&gt;
+&lt;div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;"&gt;INSERT IMAGE HERE: post5_data_center_layout.png&lt;br /&gt;(insert the image from the images folder, then delete this red box)&lt;/div&gt;
+&lt;p style="text-align:center;"&gt;&lt;i&gt;Fig. 5.2. Our final data center layout in Cisco Packet Tracer, with the server room on the right.&lt;/i&gt;&lt;/p&gt;
+</content>
+    <author><name>Ridhima Patnaik</name></author>
+    <link rel="alternate" type="text/html" href="#post-looking-ahead"/>
+  </entry>
+</feed>

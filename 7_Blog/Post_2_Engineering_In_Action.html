@@ -1,0 +1,32 @@
+<h1>Engineering in Action: Designing and Configuring a Small Data Center Network</h1>
+<h2>Introduction</h2>
+<p>The most important part of my industrial training at Advantage Pro Private Limited was our project, Data Center Network Infrastructure. The objective was to design and configure a small data center network that keeps its servers reachable even when a link or a switch fails.</p>
+<p>Our team built a three-tier network in Cisco Packet Tracer: a Cisco ASA 5505 firewall and an ISR 2911 router at the edge, a Catalyst 3560 core switch, two Catalyst 3560 distribution switches, six departmental access switches and a server switch in the Data Center / Server Room.</p>
+
+<h2>Project 1: Data Center Design and VLAN Configuration</h2>
+<p>The first major activity was planning the data center layout and dividing the network into segments.</p>
+<ul>
+<li>VLANs: Created VLANs 10 to 60 for HR, Admin, Finance, Sales, IT and Guest, placed the servers in VLAN 20 and used VLAN 99 as a dedicated native VLAN.</li>
+<li>IP Addressing: Gave every VLAN its own 192.168.x.0/24 network, with the .1 address as the default gateway.</li>
+<li>Trunking: Configured IEEE 802.1Q trunks between all switches, carrying only the VLANs each link needs.</li>
+<li>Cisco Nexus Concepts: Applied Nexus data center principles, such as a redundant pair of switches joined by a port-channel, using Catalyst switches because Packet Tracer does not include Nexus devices.</li>
+</ul>
+<p>This gave the data center a clear, organised and secure structure.</p>
+
+<h2>Project 2: STP, EtherChannel and High Availability</h2>
+<p>The next stage focused on redundancy. We enabled Rapid PVST+ (STP) on every switch and made DIST-SW1 the root bridge, so the backup link stays blocked until it is needed and no loops can form. We bundled two links between the distribution switches into an LACP EtherChannel for extra bandwidth and link backup.</p>
+<p>For high availability, we moved routing between VLANs to both distribution switches and configured HSRP, so every VLAN keeps its gateway when one switch fails. We also secured remote management of every device with SSH.</p>
+
+<h2>Project 3: Server Connectivity with Linux Servers and Virtualization</h2>
+<p>The final major activity was the Data Center / Server Room. We added a dedicated server switch, SERVER-SW, connected to DIST-SW2 by a trunk, and connected the Linux, Web, Database and Backup servers in VLAN 20 at 192.168.20.10, .20, .30 and .40.</p>
+<p>We also studied server virtualization, where several virtual servers run on one physical host, and planned how our server switch would connect such hosts using trunks and EtherChannel.</p>
+
+<h2>Project Outcome</h2>
+<p>After configuration, the network was tested for connectivity, VLANs, routing between departments and servers, STP and EtherChannel failover, gateway failover and SSH access. The results recorded in our project report met the expected outcome for every test.</p>
+<p>Our deliverables were the data center layout, the configuration file of every device and the technical documentation.</p>
+<p>Through this project, I understood how VLAN, STP, EtherChannel and servers work together to build a reliable data center network.</p>
+
+<div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;">INSERT IMAGE HERE: post2_data_center_design.png<br />(insert the image from the images folder, then delete this red box)</div>
+<p style="text-align:center;"><i>Fig. 2.1. Our team's data center network design, prepared from the project brief.</i></p>
+<div style="border:2px dashed #c62828;padding:14px;margin:18px 0 6px;text-align:center;font-family:Consolas,monospace;color:#c62828;">INSERT IMAGE HERE: post2_network_topology.png<br />(insert the image from the images folder, then delete this red box)</div>
+<p style="text-align:center;"><i>Fig. 2.2. The logical topology of our data center network with hostnames, interfaces and addresses.</i></p>
